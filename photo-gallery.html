@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .gallery-container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 60px; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 12px; cursor: pointer; aspect-ratio: 4/3; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; color: white; opacity: 0; transition: opacity 0.3s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; animation: fadeIn 0.3s ease; }
+        .modal.active { display: flex; }
+        .modal-content { position: relative; max-width: 90vw; max-height: 90vh; }
+        .modal-content img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); color: white; border: none; font-size: 30px; cursor: pointer; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .modal-close:hover { background: rgba(255,255,255,0.4); transform: scale(1.1); }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .photo-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 60px; }
+        .stat-box { background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 30px; border-radius: 12px; text-align: center; }
+        .stat-box h3 { font-size: 32px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(6,217,217,0.8), rgba(252,211,77,0.8)), url('https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1 style="animation: float 3s ease-in-out infinite;">📸 Photo Gallery</h1>
+        <p style="animation: pulse 2s ease-in-out infinite;">Stunning moments from Empire Theme Park</p>
+    </div>
+
+    <div class="gallery-container">
+        <h2 style="text-align: center; margin-bottom: 50px;">Experience the Magic</h2>
+        
+        <div class="photo-stats">
+            <div class="stat-box" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <h3>50K+</h3>
+                <p>Photos Taken Daily</p>
+            </div>
+            <div class="stat-box" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                <h3>#EmpirePark</h3>
+                <p>Featured Moments</p>
+            </div>
+            <div class="stat-box" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                <h3>24/7</h3>
+                <p>Memory Making</p>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 30px; color: #1F2937;">Click any photo to view full size</h3>
+
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openModal(0)" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <img src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=400&h=300&fit=crop" alt="Family Fun">
+                <div class="gallery-overlay"><p style="font-size: 18px;">👨‍👩‍👧‍👦 Family Moments</p></div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal(1)" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                <img src="https://images.unsplash.com/photo-1542614291-8a1700b78f0b?w=400&h=300&fit=crop" alt="Roller Coaster">
+                <div class="gallery-overlay"><p style="font-size: 18px;">🎢 Thrill Rides</p></div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal(2)" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                <img src="https://images.unsplash.com/photo-1529407472814-7df979b83baf?w=400&h=300&fit=crop" alt="Water Park">
+                <div class="gallery-overlay"><p style="font-size: 18px;">💦 Water Fun</p></div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal(3)" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <img src="https://images.unsplash.com/photo-1504680869696-d977e3612696?w=400&h=300&fit=crop" alt="Night Show">
+                <div class="gallery-overlay"><p style="font-size: 18px;">🌟 Night Shows</p></div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal(4)" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                <img src="https://images.unsplash.com/photo-1552921237-dba2c531007f?w=400&h=300&fit=crop" alt="Food">
+                <div class="gallery-overlay"><p style="font-size: 18px;">🍔 Great Dining</p></div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal(5)" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop" alt="Friends">
+                <div class="gallery-overlay"><p style="font-size: 18px;">👯 Friend Groups</p></div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal(6)" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;">
+                <img src="https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=400&h=300&fit=crop" alt="Crowds">
+                <div class="gallery-overlay"><p style="font-size: 18px;">🎉 Celebrations</p></div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal(7)" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s both;">
+                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&h=300&fit=crop" alt="Sunset">
+                <div class="gallery-overlay"><p style="font-size: 18px;">🌅 Golden Hour</p></div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal(8)" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both;">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f70504ccf?w=400&h=300&fit=crop" alt="Memories">
+                <div class="gallery-overlay"><p style="font-size: 18px;">💫 Magic Moments</p></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #f0f9ff, #fff5f7); border-radius: 12px; margin-top: 60px;">
+            <h3 style="margin-bottom: 15px;">📱 Share Your Empire Memories!</h3>
+            <p style="margin-bottom: 20px; font-size: 16px;">Tag your photos with <strong>#EmpirePark</strong> on social media!</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#" class="btn btn-primary">Instagram</a>
+                <a href="#" class="btn btn-primary">Facebook</a>
+                <a href="#" class="btn btn-primary">TikTok</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="photoModal" class="modal">
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Gallery Image">
+            <button class="modal-close" onclick="closeModal()">×</button>
+        </div>
+    </div>
+
+    <footer style="background: #1F2937; color: white; text-align: center; padding: 40px 20px; margin-top: 60px;">
+        <p>&copy; 2026 Empire Theme Park. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const photos = [
+            'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1542614291-8a1700b78f0b?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1529407472814-7df979b83baf?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1504680869696-d977e3612696?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1552921237-dba2c531007f?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1516321318423-f06f70504ccf?w=800&h=600&fit=crop'
+        ];
+
+        function openModal(index) {
+            document.getElementById('modalImage').src = photos[index];
+            document.getElementById('photoModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('photoModal').classList.remove('active');
+        }
+
+        document.getElementById('photoModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+</html>

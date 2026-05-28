@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Bookings – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .benefit-card { background: white; padding: 25px; border-radius: 12px; border-left: 4px solid #FF6B5B; margin-bottom: 20px; }
+        .benefit-card h4 { margin-top: 0; color: #1F2937; }
+        .group-tier { background: linear-gradient(135deg, #f8f9fa, #ffffff); border-radius: 12px; padding: 30px; border: 2px solid #e5e7eb; margin-bottom: 20px; transition: all 0.3s ease; }
+        .group-tier:hover { border-color: #FF6B5B; }
+        .group-tier h3 { margin-top: 0; margin-bottom: 15px; color: #1F2937; }
+        .tier-benefit { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: #666; font-size: 14px; }
+        .tier-benefit i { color: #FF6B5B; flex-shrink: 0; }
+        .calculator { background: linear-gradient(135deg, #f0f9ff, #f8fafc); padding: 40px; border-radius: 15px; margin-bottom: 60px; }
+        .calc-input { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .input-group { display: flex; flex-direction: column; }
+        .input-group label { font-weight: 600; margin-bottom: 8px; color: #1F2937; }
+        .input-group input { padding: 12px; border: 2px solid #e5e7eb; border-radius: 6px; font-size: 14px; }
+        .calc-result { background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 25px; border-radius: 12px; text-align: center; }
+        .result-amount { font-size: 36px; font-weight: 700; margin: 10px 0; }
+        .result-detail { font-size: 14px; opacity: 0.9; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(6,217,217,0.8), rgba(124,58,237,0.8)), url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1 style="animation: float 3s ease-in-out infinite;">👥 Group Bookings</h1>
+        <p style="animation: pulse 2s ease-in-out infinite;">Perfect for schools, companies, and organizations</p>
+    </div>
+
+    <div class="container" style="padding: 60px 20px;">
+        <div style="background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 40px; border-radius: 15px; margin-bottom: 60px; text-align: center;">
+            <h2 style="margin-bottom: 15px;">🎯 Group Discounts Await!</h2>
+            <p style="margin-bottom: 20px; font-size: 16px;">Bring your school, company, or organization to Empire and save big! Groups of 15+ receive exclusive pricing and benefits.</p>
+            <p style="font-size: 18px; font-weight: 600;">Groups Save Up to 40% on Tickets!</p>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 40px;">💰 Group Pricing Tiers</h2>
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div class="group-tier" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <h3>15-50 People</h3>
+                <p style="color: #FF6B5B; font-size: 18px; font-weight: 700; margin-bottom: 20px;">20% Off Per Ticket</p>
+                <div class="tier-benefit">
+                    <i class="fas fa-ticket"></i>
+                    <span><strong>$63.99/ticket</strong> (regular $79.99)</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-bus"></i>
+                    <span>Free parking for group vehicles</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-map"></i>
+                    <span>Free group meeting area</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-person"></i>
+                    <span>One free chaperone ticket per 15 people</span>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 20px; width: 100%;">Get Quote →</button>
+            </div>
+
+            <div class="group-tier" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both; border: 2px solid #FF6B5B; background: linear-gradient(135deg, #fff5f3, #ffffff);">
+                <h3>51-150 People</h3>
+                <p style="color: #FF6B5B; font-size: 18px; font-weight: 700; margin-bottom: 20px;">30% Off Per Ticket</p>
+                <div class="tier-benefit">
+                    <i class="fas fa-ticket"></i>
+                    <span><strong>$55.99/ticket</strong> (regular $79.99)</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-bus"></i>
+                    <span>Free parking + bus drop-off area</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-star"></i>
+                    <span>Private dining area (4 hours)</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-person"></i>
+                    <span>One free ticket per 10 people</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-headset"></i>
+                    <span>Dedicated group coordinator</span>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 20px; width: 100%; font-size: 16px; padding: 15px;">Get Quote →</button>
+            </div>
+
+            <div class="group-tier" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <h3>150+ People</h3>
+                <p style="color: #FF6B5B; font-size: 18px; font-weight: 700; margin-bottom: 20px;">40% Off Per Ticket + MORE!</p>
+                <div class="tier-benefit">
+                    <i class="fas fa-ticket"></i>
+                    <span><strong>$47.99/ticket</strong> (regular $79.99)</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-bus"></i>
+                    <span>Premium parking & vehicles assistance</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-star"></i>
+                    <span>Private dining + catering service</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-person"></i>
+                    <span>One free ticket per 8 people</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-headset"></i>
+                    <span>Dedicated VIP coordinator</span>
+                </div>
+                <div class="tier-benefit">
+                    <i class="fas fa-star"></i>
+                    <span>Skip-the-line passes for your group</span>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 20px; width: 100%;">Contact Sales Team →</button>
+            </div>
+        </div>
+
+        <div class="calculator">
+            <h2 style="text-align: center; margin-top: 0; margin-bottom: 30px;">💵 Group Savings Calculator</h2>
+            <div class="calc-input">
+                <div class="input-group">
+                    <label for="groupSize">Number of People:</label>
+                    <input type="number" id="groupSize" min="15" value="25" oninput="calculateSavings()">
+                </div>
+                <div class="input-group">
+                    <label for="ticketType">Ticket Type:</label>
+                    <select id="ticketType" style="padding: 12px; border: 2px solid #e5e7eb; border-radius: 6px;" onchange="calculateSavings()">
+                        <option value="one-day">One Day Pass</option>
+                        <option value="two-day">Two Day Pass</option>
+                    </select>
+                </div>
+            </div>
+            <div class="calc-result">
+                <p style="margin: 0; font-size: 14px; opacity: 0.9;">Your Group Saves</p>
+                <div class="result-amount" id="savingsAmount">$400</div>
+                <div class="result-detail" id="savingsDetail">Total: $1,599 vs $1,999 regular price</div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 40px;">✅ Why Choose Empire for Your Group?</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 60px;">
+            <div class="benefit-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <h4>🎢 50+ Attractions</h4>
+                <p style="color: #666;">Something for everyone, regardless of age or thrill level</p>
+            </div>
+            <div class="benefit-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                <h4>🍔 Diverse Dining</h4>
+                <p style="color: #666;">Multiple restaurants and cuisines to satisfy every taste</p>
+            </div>
+            <div class="benefit-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                <h4>♿ Fully Accessible</h4>
+                <p style="color: #666;">Wheelchair accessible pathways and attractions throughout</p>
+            </div>
+            <div class="benefit-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <h4>⏰ Flexible Timing</h4>
+                <p style="color: #666;">Schedule your group visit at your convenience</p>
+            </div>
+            <div class="benefit-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                <h4>👥 Team Building</h4>
+                <p style="color: #666;">Perfect for corporate retreats and school field trips</p>
+            </div>
+            <div class="benefit-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;">
+                <h4>🎯 Expert Planning</h4>
+                <p style="color: #666;">Our coordinators handle all logistics and planning</p>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #f0f9ff, #f8fafc); padding: 40px; border-radius: 15px; margin-bottom: 60px; border-left: 4px solid #06D9D9;">
+            <h3 style="margin-top: 0; margin-bottom: 20px;">📋 Group Booking Process</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;">
+                <div style="text-align: center;">
+                    <div style="background: #06D9D9; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: 700; font-size: 20px;">1</div>
+                    <p style="margin: 0; font-weight: 600; color: #1F2937;">Contact Us</p>
+                    <p style="color: #666; font-size: 13px; margin-top: 8px;">Call or email with your group details</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: #06D9D9; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: 700; font-size: 20px;">2</div>
+                    <p style="margin: 0; font-weight: 600; color: #1F2937;">Get Quote</p>
+                    <p style="color: #666; font-size: 13px; margin-top: 8px;">Receive customized pricing and benefits</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: #06D9D9; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: 700; font-size: 20px;">3</div>
+                    <p style="margin: 0; font-weight: 600; color: #1F2937;">Book & Plan</p>
+                    <p style="color: #666; font-size: 13px; margin-top: 8px;">Work with coordinator to finalize details</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: #06D9D9; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: 700; font-size: 20px;">4</div>
+                    <p style="margin: 0; font-weight: 600; color: #1F2937;">Enjoy!</p>
+                    <p style="color: #666; font-size: 13px; margin-top: 8px;">Have an unforgettable group experience</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 40px; border-radius: 15px; text-align: center;">
+            <h3 style="margin-bottom: 15px;">🚀 Ready to Plan Your Group Visit?</h3>
+            <p style="margin-bottom: 20px; font-size: 16px;">Our group sales team is ready to help make your event amazing!</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="contact.html" class="btn btn-primary" style="background: white; color: #FF6B5B;">Contact Group Sales →</a>
+                <a href="tel:1-800-EMPIRE-1" class="btn btn-primary" style="background: rgba(255,255,255,0.2); border: 2px solid white; color: white;">Call 1-800-EMPIRE-1</a>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: #1F2937; color: white; text-align: center; padding: 40px 20px; margin-top: 60px;">
+        <p>&copy; 2026 Empire Theme Park. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function calculateSavings() {
+            const groupSize = parseInt(document.getElementById('groupSize').value) || 15;
+            const ticketType = document.getElementById('ticketType').value;
+            const regularPrice = ticketType === 'one-day' ? 79.99 : 129.99;
+            
+            let discount = 0.20;
+            if (groupSize >= 150) discount = 0.40;
+            else if (groupSize >= 51) discount = 0.30;
+            
+            const discountedPrice = regularPrice * (1 - discount);
+            const totalRegular = regularPrice * groupSize;
+            const totalDiscounted = discountedPrice * groupSize;
+            const savings = totalRegular - totalDiscounted;
+            
+            document.getElementById('savingsAmount').textContent = '$' + Math.round(savings).toLocaleString();
+            document.getElementById('savingsDetail').textContent = `Total: $${Math.round(totalDiscounted).toLocaleString()} vs $${Math.round(totalRegular).toLocaleString()} regular price`;
+        }
+        calculateSavings();
+    </script>
+</body>
+</html>

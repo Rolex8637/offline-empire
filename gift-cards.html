@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Cards – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .gift-card-option { background: linear-gradient(135deg, #f8f9fa, #ffffff); border-radius: 15px; padding: 30px; border: 2px solid #e5e7eb; transition: all 0.3s ease; text-align: center; }
+        .gift-card-option:hover { transform: translateY(-10px); border-color: #FF6B5B; box-shadow: 0 20px 50px rgba(255,107,91,0.2); }
+        .card-visual { font-size: 60px; margin-bottom: 15px; display: block; }
+        .card-amount { font-size: 32px; font-weight: 700; color: #7C3AED; margin-bottom: 10px; }
+        .card-desc { color: #666; margin-bottom: 20px; font-size: 14px; }
+        .card-btn { background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+        .card-btn:hover { transform: scale(1.05); }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .benefit-box { background: white; border-left: 4px solid #FF6B5B; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+        .benefit-box h4 { margin-top: 0; color: #1F2937; }
+        .benefit-box p { margin: 10px 0 0 0; color: #666; font-size: 14px; }
+        .delivery-option { background: linear-gradient(135deg, #f0f9ff, #f8fafc); padding: 20px; border-radius: 12px; margin-bottom: 15px; border: 2px solid #e5e7eb; cursor: pointer; transition: all 0.3s ease; }
+        .delivery-option:hover { border-color: #FF6B5B; }
+        .delivery-option input { margin-right: 10px; }
+        .delivery-option label { font-weight: 600; cursor: pointer; }
+        .recipient-name { font-size: 12px; color: #666; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(252,211,77,0.8), rgba(255,107,91,0.8)), url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1 style="animation: float 3s ease-in-out infinite;">🎁 Gift Cards</h1>
+        <p style="animation: pulse 2s ease-in-out infinite;">The perfect gift for adventure lovers everywhere</p>
+    </div>
+
+    <div class="container" style="padding: 60px 20px;">
+        <div style="background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 40px; border-radius: 15px; margin-bottom: 60px; text-align: center;">
+            <h2 style="margin-bottom: 15px;">💝 Give the Gift of Thrills!</h2>
+            <p style="margin-bottom: 20px; font-size: 16px;">Nothing beats the gift of unforgettable memories! Empire Gift Cards are perfect for birthdays, holidays, graduations, or just because.</p>
+            <p style="font-size: 18px; font-weight: 600;">No Expiration Date • Use Anytime • Perfect for Any Budget</p>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 50px;">🎫 Choose Your Gift Card Amount</h2>
+        <div class="card-grid">
+            <div class="gift-card-option" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <span class="card-visual">🎫</span>
+                <div class="card-amount">$25</div>
+                <div class="card-desc">Perfect for snacks & treats</div>
+                <button class="card-btn" onclick="selectGiftCard(25)">Choose →</button>
+            </div>
+
+            <div class="gift-card-option" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                <span class="card-visual">🎫</span>
+                <div class="card-amount">$50</div>
+                <div class="card-desc">Great for dining & shopping</div>
+                <button class="card-btn" onclick="selectGiftCard(50)">Choose →</button>
+            </div>
+
+            <div class="gift-card-option" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                <span class="card-visual">🎫</span>
+                <div class="card-amount">$100</div>
+                <div class="card-desc">Best selling option</div>
+                <button class="card-btn" onclick="selectGiftCard(100)">Choose →</button>
+            </div>
+
+            <div class="gift-card-option" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <span class="card-visual">🎫</span>
+                <div class="card-amount">$250</div>
+                <div class="card-desc">Includes park ticket!</div>
+                <button class="card-btn" onclick="selectGiftCard(250)">Choose →</button>
+            </div>
+
+            <div class="gift-card-option" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                <span class="card-visual">🎫</span>
+                <div class="card-amount">$500</div>
+                <div class="card-desc">Premium experience gift</div>
+                <button class="card-btn" onclick="selectGiftCard(500)">Choose →</button>
+            </div>
+
+            <div class="gift-card-option" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;">
+                <span class="card-visual">🎫</span>
+                <div class="card-amount">Custom</div>
+                <div class="card-desc">Any amount you choose</div>
+                <button class="card-btn" onclick="selectGiftCard('custom')">Choose →</button>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #f0f9ff, #f8fafc); padding: 40px; border-radius: 15px; margin-bottom: 60px; border-left: 4px solid #06D9D9;">
+            <h3 style="margin-top: 0; margin-bottom: 20px;">✨ Why Choose an Empire Gift Card?</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+                <div class="benefit-box" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                    <h4><i class="fas fa-infinity" style="color: #FF6B5B; margin-right: 8px;"></i>No Expiration</h4>
+                    <p>Use your gift card anytime, no time limits or pressure</p>
+                </div>
+                <div class="benefit-box" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                    <h4><i class="fas fa-star" style="color: #FF6B5B; margin-right: 8px;"></i>Universal Use</h4>
+                    <p>Use for tickets, dining, merchandise & attractions</p>
+                </div>
+                <div class="benefit-box" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                    <h4><i class="fas fa-lock" style="color: #FF6B5B; margin-right: 8px;"></i>Secure & Safe</h4>
+                    <p>Digital cards with PIN protection or physical cards</p>
+                </div>
+                <div class="benefit-box" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                    <h4><i class="fas fa-gift" style="color: #FF6B5B; margin-right: 8px;"></i>Beautiful Design</h4>
+                    <p>Professionally designed cards perfect for gift giving</p>
+                </div>
+                <div class="benefit-box" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                    <h4><i class="fas fa-envelope" style="color: #FF6B5B; margin-right: 8px;"></i>Easy Delivery</h4>
+                    <p>Email, mail, or pickup options available</p>
+                </div>
+                <div class="benefit-box" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;">
+                    <h4><i class="fas fa-check-circle" style="color: #FF6B5B; margin-right: 8px;"></i>Instant Activation</h4>
+                    <p>Ready to use immediately upon purchase</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 40px;">📦 Delivery Options</h2>
+        <div style="max-width: 600px; margin: 0 auto; margin-bottom: 60px;">
+            <div class="delivery-option" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <input type="radio" name="delivery" id="email" value="email" checked onchange="updateDelivery()">
+                <label for="email" style="margin: 0;">📧 Email Delivery</label>
+                <div class="recipient-name">Instant delivery - Perfect for last-minute gifts</div>
+            </div>
+
+            <div class="delivery-option" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;">
+                <input type="radio" name="delivery" id="mail" value="mail" onchange="updateDelivery()">
+                <label for="mail" style="margin: 0;">🏤 Physical Mail</label>
+                <div class="recipient-name">Premium card mailed directly - Arrives in 5-7 business days</div>
+            </div>
+
+            <div class="delivery-option" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <input type="radio" name="delivery" id="pickup" value="pickup" onchange="updateDelivery()">
+                <label for="pickup" style="margin: 0;">🎡 In-Park Pickup</label>
+                <div class="recipient-name">Pick up at Guest Services during your next visit</div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 40px;">💰 Bulk Orders & Corporate Gifts</h2>
+        <div style="background: linear-gradient(135deg, #FCD34D, #FF6B5B); color: white; padding: 40px; border-radius: 15px; text-align: center; margin-bottom: 60px;">
+            <h3 style="margin-bottom: 15px;">🏢 Need Gift Cards for Your Company?</h3>
+            <p style="margin-bottom: 20px; font-size: 16px;">Special pricing available for bulk orders of 20+ gift cards. Perfect for employee rewards, client appreciation, or team incentives.</p>
+            <p style="font-size: 18px; font-weight: 600; margin-bottom: 20px;">Save up to 15% on bulk orders!</p>
+            <a href="contact.html" class="btn btn-primary" style="background: white; color: #FF6B5B;">Request Corporate Pricing →</a>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 40px;">❓ Gift Card FAQs</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div style="background: white; border-left: 4px solid #FF6B5B; padding: 20px; border-radius: 8px; margin-bottom: 15px; animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <h4 style="margin-top: 0; color: #1F2937;">How do I use my gift card?</h4>
+                <p style="color: #666; margin: 10px 0 0 0;">Present your gift card at any point of sale location in the park, or use it at the park's website to purchase tickets and experiences.</p>
+            </div>
+            <div style="background: white; border-left: 4px solid #FF6B5B; padding: 20px; border-radius: 8px; margin-bottom: 15px; animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                <h4 style="margin-top: 0; color: #1F2937;">Can I check my balance?</h4>
+                <p style="color: #666; margin: 10px 0 0 0;">Yes! Check your balance online, by phone, or in person at Guest Services.</p>
+            </div>
+            <div style="background: white; border-left: 4px solid #FF6B5B; padding: 20px; border-radius: 8px; margin-bottom: 15px; animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                <h4 style="margin-top: 0; color: #1F2937;">What if I lose my gift card?</h4>
+                <p style="color: #666; margin: 10px 0 0 0;">Digital gift cards are secure with PIN protection. Physical cards can be replaced if you have proof of purchase.</p>
+            </div>
+            <div style="background: white; border-left: 4px solid #FF6B5B; padding: 20px; border-radius: 8px; animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <h4 style="margin-top: 0; color: #1F2937;">Can I combine multiple gift cards?</h4>
+                <p style="color: #666; margin: 10px 0 0 0;">Yes! You can use multiple gift cards for a single transaction or combine balances.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: #1F2937; color: white; text-align: center; padding: 40px 20px; margin-top: 60px;">
+        <p>&copy; 2026 Empire Theme Park. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function selectGiftCard(amount) {
+            alert('Gift card checkout: $' + amount + ' - Coming soon!');
+        }
+        function updateDelivery() {
+            const selected = document.querySelector('input[name="delivery"]:checked').value;
+            console.log('Selected delivery: ' + selected);
+        }
+    </script>
+</body>
+</html>

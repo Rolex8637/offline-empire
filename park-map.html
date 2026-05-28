@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Park Map & Guide – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .map-section {
+            background: #f8fafc;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .zone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .zone-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #FF6B5B;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .zone-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6,182,212,0.15);
+        }
+        .zone-card h4 {
+            margin: 10px 0;
+            font-size: 14px;
+            color: #1F2937;
+        }
+        .zone-card p {
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(124,58,237,0.8), rgba(6,217,217,0.8)), url('https://images.unsplash.com/photo-1514632595-c0ac1f75cf65?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1>🗺️ Complete Park Map</h1>
+        <p>Navigate Empire Theme Park like a pro – all zones and attractions at a glance</p>
+    </div>
+
+    <section class="container" style="padding: 60px 20px;">
+        <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 50px; flex-wrap: wrap;">
+            <a href="adventures.html" class="btn btn-outline">← Back to Attractions</a>
+            <a href="attractions-indoor.html" class="btn btn-primary">🏢 Indoor Guide</a>
+            <a href="attractions-outdoor.html" class="btn btn-primary">🌳 Outdoor Guide</a>
+        </div>
+
+        <!-- QUICK LEGEND -->
+        <div style="background: linear-gradient(135deg, #f0f9ff, #f8fafc); padding: 30px; border-radius: 10px; margin-bottom: 60px;">
+            <h2 style="color: #FF6B5B; margin-bottom: 20px;">🎯 Navigation Legend</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div>
+                    <p style="margin: 0;"><strong>🏢 Indoor:</strong> Climate-controlled attractions</p>
+                </div>
+                <div>
+                    <p style="margin: 0;"><strong>🌳 Outdoor:</strong> Open-air adventures</p>
+                </div>
+                <div>
+                    <p style="margin: 0;"><strong>🍔 Food:</strong> Dining locations</p>
+                </div>
+                <div>
+                    <p style="margin: 0;"><strong>🚻 Facilities:</strong> Restrooms, first aid</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- INDOOR MAP -->
+        <div class="map-section">
+            <h2 style="color: #FF6B5B; margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 28px;">🏢</span> INDOOR ATTRACTIONS MAP
+            </h2>
+            <p style="color: #666; margin-bottom: 30px;">Single large building with themed zones. Easy navigation with clear signage and info desks.</p>
+            
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">ZONE 1: Entry & Services</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🎫</p>
+                    <h4>Basecamp</h4>
+                    <p>Tickets & Entry</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🛍️</p>
+                    <h4>Retail Outpost</h4>
+                    <p>Merchandise</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🍔</p>
+                    <h4>Indoor Restaurant</h4>
+                    <p>Dining</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🚻</p>
+                    <h4>Restrooms</h4>
+                    <p>Facilities</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">ZONE 2: Physical Action (East Wing)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🧗</p>
+                    <h4>Cliffhanger</h4>
+                    <p>Climbing Wall</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🕸️</p>
+                    <h4>Cargo Net</h4>
+                    <p>Maze</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🎠</p>
+                    <h4>Foam Frenzy</h4>
+                    <p>Pit</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🤸</p>
+                    <h4>Tumble Trail</h4>
+                    <p>Gymnastics</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">⛰️</p>
+                    <h4>Bouldering</h4>
+                    <p>Cave</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">ZONE 3: Creative & Makers (West Wing)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🔨</p>
+                    <h4>Makers Workshop</h4>
+                    <p>Building</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🎨</p>
+                    <h4>Art Studio</h4>
+                    <p>Painting & Art</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🎭</p>
+                    <h4>Costumes</h4>
+                    <p>Prop Loft</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🏰</p>
+                    <h4>Fort Station</h4>
+                    <p>Building</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🏅</p>
+                    <h4>Badge Station</h4>
+                    <p>Rewards</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">ZONE 4: Imaginative (Central)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🏴‍☠️</p>
+                    <h4>Pirate Cove</h4>
+                    <p>Ship Adventure</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🔥</p>
+                    <h4>Campfire</h4>
+                    <p>Story Circle</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🏰</p>
+                    <h4>Castle Siege</h4>
+                    <p>Medieval</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🚀</p>
+                    <h4>Space Station</h4>
+                    <p>Sci-Fi</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🦕</p>
+                    <h4>Dino Dig</h4>
+                    <p>Excavation</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🎪</p>
+                    <h4>Puppet Theatre</h4>
+                    <p>Shows</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">ZONE 5: Specialized (Back)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🔐</p>
+                    <h4>Escape Room</h4>
+                    <p>Puzzles</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🔬</p>
+                    <h4>Science Lab</h4>
+                    <p>Experiments</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">💃</p>
+                    <h4>Dance Groove</h4>
+                    <p>Party Zone</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- OUTDOOR MAP -->
+        <div class="map-section">
+            <h2 style="color: #16a34a; margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 28px;">🌳</span> OUTDOOR ADVENTURES MAP
+            </h2>
+            <p style="color: #666; margin-bottom: 30px;">Expansive grounds with multiple activity zones spread throughout the property. Explore at your own pace!</p>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">SECTION A: Welcome & Rest (North Entrance)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🏕️</p>
+                    <h4>Outdoor Basecamp</h4>
+                    <p>Pavilion & Info</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🍽️</p>
+                    <h4>Outdoor Restaurant</h4>
+                    <p>Dining</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🐕</p>
+                    <h4>Pet Zone</h4>
+                    <p>For Furry Friends</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🌳</p>
+                    <h4>Shade Garden</h4>
+                    <p>Rest Area</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">SECTION B: Trails & Discovery (Northeast)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🥾</p>
+                    <h4>Nature Trail</h4>
+                    <p>Walking Path</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🗺️</p>
+                    <h4>Treasure Grove</h4>
+                    <p>Hidden Boxes</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🎵</p>
+                    <h4>Sound Garden</h4>
+                    <p>Musical Instruments</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🚂</p>
+                    <h4>Train Tracks</h4>
+                    <p>Scenic Ride</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">SECTION C: Climbing & Challenges (East)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">⛰️</p>
+                    <h4>Adventure Hill</h4>
+                    <p>Climbing & Zipline</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🪢</p>
+                    <h4>Ropes Cove</h4>
+                    <p>High Ropes Course</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🎢</p>
+                    <h4>Zipline</h4>
+                    <p>Thrilling Flight</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🧗</p>
+                    <h4>Bouldering Rock</h4>
+                    <p>Climbing Wall</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🐵</p>
+                    <h4>Monkey Bars</h4>
+                    <p>Gym Equipment</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🎪</p>
+                    <h4>Bouncing Castles</h4>
+                    <p>Inflatables</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">SECTION D: Racing & Wheels (Central)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🏎️</p>
+                    <h4>Racing Carts</h4>
+                    <p>Go-Karts</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">⛸️</p>
+                    <h4>Roller Rink</h4>
+                    <p>Skating</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🚴</p>
+                    <h4>Bikes & Scooters</h4>
+                    <p>Rentals</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">SECTION E: Water Play (South)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🏊</p>
+                    <h4>Swimming Pool</h4>
+                    <p>& Water Slides</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🏖️</p>
+                    <h4>Sand & Dig Pit</h4>
+                    <p>Sandbox</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🫧</p>
+                    <h4>Bubble Station</h4>
+                    <p>Bubbles</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">SECTION F: Team Games (Southwest)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">⚽</p>
+                    <h4>Sports Fields</h4>
+                    <p>Multiple Courts</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🎪</p>
+                    <h4>Tug of War</h4>
+                    <p>Competition Pit</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🏃</p>
+                    <h4>Obstacle Course</h4>
+                    <p>Race Track</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1F2937; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff;">SECTION G: Quiet Zones (West)</h3>
+            <div class="zone-grid">
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🔥</p>
+                    <h4>Campfire Circle</h4>
+                    <p>Gathering Area</p>
+                </div>
+                <div class="zone-card">
+                    <p style="font-size: 16px; margin-bottom: 5px;">🌿</p>
+                    <h4>Hedge Maze</h4>
+                    <p>Nature Puzzle</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISITOR TIPS -->
+        <div style="background: linear-gradient(135deg, #fef3c7, #f8fafc); padding: 40px; border-radius: 10px;">
+            <h2 style="color: #b45309; margin-bottom: 30px;">💡 Visitor Navigation Tips</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                <div>
+                    <h3 style="color: #78350f; margin-bottom: 10px;">🎯 Plan Your Route</h3>
+                    <p>Start with the attractions you're most excited about. Get a map at the entrance to plan your day efficiently.</p>
+                </div>
+                <div>
+                    <h3 style="color: #78350f; margin-bottom: 10px;">⏱️ Best Times</h3>
+                    <p>Visit popular zones early morning or late afternoon. Mid-day is great for indoor zones or water play.</p>
+                </div>
+                <div>
+                    <h3 style="color: #78350f; margin-bottom: 10px;">🗓️ Seasonal Changes</h3>
+                    <p>Some outdoor attractions are seasonal. Check weather and closures at info desks or online before visiting.</p>
+                </div>
+                <div>
+                    <h3 style="color: #78350f; margin-bottom: 10px;">👨‍👩‍👧‍👦 Family Strategy</h3>
+                    <p>Divide into groups based on interests. Use the badge collection system to keep everyone engaged throughout the day.</p>
+                </div>
+                <div>
+                    <h3 style="color: #78350f; margin-bottom: 10px;">📸 Photo Ops</h3>
+                    <p>Best backdrops: Pirate Ship, Castle, Space Station, and Observation Hill. Professional photos available daily.</p>
+                </div>
+                <div>
+                    <h3 style="color: #78350f; margin-bottom: 10px;">🍴 Dining Strategy</h3>
+                    <p>Avoid lunch rush 12-1pm. Multiple food options in Zone A (indoor) and Basecamp (outdoor). Pack water bottles!</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>Experience the Magic. Create Memories. Live the Adventure.</p>
+        <p class="copyright">&copy; 2026 Empire Theme Park. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
+

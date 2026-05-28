@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & News – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .article-card { background: white; border-radius: 12px; overflow: hidden; border: 2px solid #e5e7eb; transition: all 0.3s ease; }
+        .article-card:hover { transform: translateY(-8px); border-color: #FF6B5B; box-shadow: 0 15px 40px rgba(255,107,91,0.2); }
+        .article-image { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .article-category { position: absolute; top: 15px; left: 15px; background: rgba(255,107,91,0.9); color: white; padding: 6px 12px; border-radius: 15px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+        .article-content { padding: 25px; }
+        .article-title { font-size: 18px; font-weight: 600; margin-bottom: 10px; color: #1F2937; }
+        .article-meta { display: flex; gap: 15px; font-size: 12px; color: #999; margin-bottom: 12px; }
+        .article-excerpt { color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 15px; }
+        .read-more { color: #FF6B5B; font-weight: 600; cursor: pointer; display: inline-block; transition: all 0.3s ease; }
+        .read-more:hover { gap: 5px; }
+        .featured-article { background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; border-radius: 15px; padding: 40px; margin-bottom: 60px; grid-column: 1 / -1; }
+        .featured-article h2 { font-size: 32px; margin-bottom: 15px; }
+        .featured-article .article-meta { color: rgba(255,255,255,0.8); }
+        .featured-article .article-excerpt { color: rgba(255,255,255,0.95); font-size: 16px; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px; }
+        .blog-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; justify-content: center; }
+        .blog-filter-btn { padding: 10px 20px; border-radius: 20px; border: 2px solid #e5e7eb; background: white; cursor: pointer; transition: all 0.3s ease; font-weight: 500; }
+        .blog-filter-btn:hover { border-color: #FF6B5B; color: #FF6B5B; }
+        .blog-filter-btn.active { background: #FF6B5B; color: white; border-color: #FF6B5B; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(6,217,217,0.8), rgba(252,211,77,0.8)), url('https://images.unsplash.com/photo-1504680869696-d977e3612696?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1 style="animation: float 3s ease-in-out infinite;">📰 Blog & News</h1>
+        <p style="animation: pulse 2s ease-in-out infinite;">Latest updates, stories, and insider tips from Empire</p>
+    </div>
+
+    <div class="container" style="padding: 60px 20px;">
+        <div class="blog-filters">
+            <button class="blog-filter-btn active" onclick="filterBlog('all')">All Posts</button>
+            <button class="blog-filter-btn" onclick="filterBlog('news')">News</button>
+            <button class="blog-filter-btn" onclick="filterBlog('tips')">Tips & Guides</button>
+            <button class="blog-filter-btn" onclick="filterBlog('behind')">Behind the Scenes</button>
+            <button class="blog-filter-btn" onclick="filterBlog('stories')">Visitor Stories</button>
+        </div>
+
+        <div class="blog-grid">
+            <!-- Featured Article -->
+            <div class="featured-article" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <div class="article-category" style="background: rgba(255,255,255,0.3);">🎉 News</div>
+                <h2>Thrills Beyond Imagination: Dragon's Flight Reaches 1 Million Riders!</h2>
+                <div class="article-meta">
+                    <span>📅 May 25, 2026</span>
+                    <span>👤 Sarah Chen, Park Manager</span>
+                </div>
+                <p class="article-excerpt">We're thrilled to celebrate Dragon's Flight reaching an incredible milestone! One million riders have experienced the exhilaration of our flagship roller coaster. To thank our amazing guests, we're offering special promotions all summer long!</p>
+                <div class="read-more">Read full story →</div>
+            </div>
+
+            <!-- Article 1 -->
+            <div class="article-card" data-category="tips all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=400&h=200&fit=crop');"></div>
+                <div class="article-category">💡 Tips</div>
+                <div class="article-content">
+                    <div class="article-title">7 Tips to Beat the Crowds at Empire</div>
+                    <div class="article-meta">
+                        <span>📅 May 20, 2026</span>
+                        <span>👤 Emma Thompson</span>
+                    </div>
+                    <p class="article-excerpt">Learn insider secrets from our Guest Services director on how to maximize your time at the park, including the best times to visit each zone and pro strategies for shorter wait times...</p>
+                    <div class="read-more">Read more →</div>
+                </div>
+            </div>
+
+            <!-- Article 2 -->
+            <div class="article-card" data-category="stories all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1542614291-8a1700b78f0b?w=400&h=200&fit=crop');"></div>
+                <div class="article-category">📖 Visitor Story</div>
+                <div class="article-content">
+                    <div class="article-title">How Empire Made Our Family's Dream Vacation Real</div>
+                    <div class="article-meta">
+                        <span>📅 May 18, 2026</span>
+                        <span>👤 The Martinez Family</span>
+                    </div>
+                    <p class="article-excerpt">After years of saving, the Martinez family spent an unforgettable week at Empire. Read their heartwarming story of adventure, laughter, and memories that will last a lifetime...</p>
+                    <div class="read-more">Read story →</div>
+                </div>
+            </div>
+
+            <!-- Article 3 -->
+            <div class="article-card" data-category="news all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1529407472814-7df979b83baf?w=400&h=200&fit=crop');"></div>
+                <div class="article-category">🎊 News</div>
+                <div class="article-content">
+                    <div class="article-title">Coming Soon: Aqua Kingdom Water Park Expansion!</div>
+                    <div class="article-meta">
+                        <span>📅 May 15, 2026</span>
+                        <span>👤 Operations Team</span>
+                    </div>
+                    <p class="article-excerpt">Exciting news! We're expanding Splash Zone with brand new water attractions and a tropical lazy river. Opening summer 2027! Learn about what's coming and pre-register for early access...</p>
+                    <div class="read-more">Learn more →</div>
+                </div>
+            </div>
+
+            <!-- Article 4 -->
+            <div class="article-card" data-category="behind all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1504680869696-d977e3612696?w=400&h=200&fit=crop');"></div>
+                <div class="article-category">🎬 Behind the Scenes</div>
+                <div class="article-content">
+                    <div class="article-title">A Day in the Life: Park Operations During Fireworks</div>
+                    <div class="article-meta">
+                        <span>📅 May 12, 2026</span>
+                        <span>👤 Marcus Rodriguez</span>
+                    </div>
+                    <p class="article-excerpt">Ever wonder what happens behind the scenes when we light up the sky? Operations Director Marcus shares the detailed coordination, safety protocols, and teamwork that makes our nightly fireworks show spectacular...</p>
+                    <div class="read-more">Read more →</div>
+                </div>
+            </div>
+
+            <!-- Article 5 -->
+            <div class="article-card" data-category="tips all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;">
+                <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1552921237-dba2c531007f?w=400&h=200&fit=crop');"></div>
+                <div class="article-category">🍽️ Tips</div>
+                <div class="article-content">
+                    <div class="article-title">Hidden Dining Gems: Where to Eat Like a Local</div>
+                    <div class="article-meta">
+                        <span>📅 May 10, 2026</span>
+                        <span>👤 Chef David</span>
+                    </div>
+                    <p class="article-excerpt">Not sure where to eat at Empire? Our head chef reveals his favorite lesser-known dining spots, secret menu items, and the best times to enjoy each restaurant without long waits...</p>
+                    <div class="read-more">Discover more →</div>
+                </div>
+            </div>
+
+            <!-- Article 6 -->
+            <div class="article-card" data-category="stories all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;">
+                <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop');"></div>
+                <div class="article-category">📖 Visitor Story</div>
+                <div class="article-content">
+                    <div class="article-title">Friends Forever: Celebrating 20 Years of Empire Visits</div>
+                    <div class="article-meta">
+                        <span>📅 May 8, 2026</span>
+                        <span>👤 The Adventure Squad</span>
+                    </div>
+                    <p class="article-excerpt">A group of lifelong friends have visited Empire together every summer for two decades. This year they brought their kids to share the magic. A beautiful tradition is born...</p>
+                    <div class="read-more">Read story →</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #f0f9ff, #f8fafc); padding: 40px; border-radius: 12px; text-align: center; margin-bottom: 60px;">
+            <h3 style="margin-bottom: 15px;">📬 Stay Updated!</h3>
+            <p style="margin-bottom: 20px; color: #666;">Subscribe to our blog and get the latest Empire news, tips, and insider stories delivered to your inbox.</p>
+            <div style="display: flex; gap: 10px; max-width: 500px; margin: 0 auto;">
+                <input type="email" placeholder="Your email address" style="flex: 1; padding: 12px; border: 2px solid #e5e7eb; border-radius: 6px; font-size: 14px;">
+                <button class="btn btn-primary" style="padding: 12px 25px;">Subscribe</button>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 40px; border-radius: 15px; text-align: center;">
+            <h3 style="margin-bottom: 15px;">📸 Have a Story to Share?</h3>
+            <p style="margin-bottom: 20px;">We'd love to feature your Empire adventure! Send us your stories, photos, and reviews.</p>
+            <a href="contact.html" class="btn btn-primary" style="background: white; color: #FF6B5B;">Share Your Story →</a>
+        </div>
+    </div>
+
+    <footer style="background: #1F2937; color: white; text-align: center; padding: 40px 20px; margin-top: 60px;">
+        <p>&copy; 2026 Empire Theme Park. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function filterBlog(category) {
+            document.querySelectorAll('.article-card').forEach(card => {
+                if (category === 'all' || card.dataset.category.includes(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.querySelectorAll('.blog-filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

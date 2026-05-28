@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .faq-item { background: white; margin-bottom: 15px; border-radius: 10px; overflow: hidden; border: 2px solid #e5e7eb; transition: all 0.3s ease; }
+        .faq-item:hover { border-color: #FF6B5B; box-shadow: 0 5px 20px rgba(255,107,91,0.2); }
+        .faq-question { padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #f8fafc, #f0f9ff); font-weight: 600; color: #1F2937; user-select: none; }
+        .faq-question:hover { background: linear-gradient(135deg, #f0f9ff, #f8fafc); }
+        .faq-icon { font-size: 20px; transition: transform 0.3s ease; color: #FF6B5B; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: all 0.3s ease; color: #666; line-height: 1.8; }
+        .faq-item.active .faq-answer { padding: 20px; max-height: 500px; }
+        .faq-categories { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; justify-content: center; }
+        .faq-category-btn { padding: 10px 20px; border-radius: 20px; border: 2px solid #e5e7eb; background: white; cursor: pointer; transition: all 0.3s ease; font-weight: 500; }
+        .faq-category-btn:hover { border-color: #FF6B5B; color: #FF6B5B; }
+        .faq-category-btn.active { background: #FF6B5B; color: white; border-color: #FF6B5B; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(6,217,217,0.8), rgba(124,58,237,0.8)), url('https://images.unsplash.com/photo-1504680869696-d977e3612696?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1 style="animation: float 3s ease-in-out infinite;">❓ Frequently Asked Questions</h1>
+        <p style="animation: pulse 2s ease-in-out infinite;">Find answers to your questions about Empire Theme Park</p>
+    </div>
+
+    <div class="container" style="padding: 60px 20px;">
+        <div class="faq-categories">
+            <button class="faq-category-btn active" onclick="filterFAQ('all')">All Questions</button>
+            <button class="faq-category-btn" onclick="filterFAQ('visit')">Planning Visit</button>
+            <button class="faq-category-btn" onclick="filterFAQ('tickets')">Tickets & Prices</button>
+            <button class="faq-category-btn" onclick="filterFAQ('safety')">Safety & Rules</button>
+            <button class="faq-category-btn" onclick="filterFAQ('dining')">Food & Dining</button>
+        </div>
+
+        <div style="max-width: 900px; margin: 0 auto;">
+            <!-- Planning Visit -->
+            <div class="faq-item" data-category="visit all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What are the park hours?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Empire Theme Park is open daily from 10:00 AM to 10:00 PM. Extended hours available during peak seasons (summer and holidays). Check our website for specific dates and times.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="visit all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What's the best time to visit?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Weekdays tend to be less crowded than weekends. Visit during fall (September-October) or spring (April-May) for ideal weather and shorter wait times. Avoid peak summer and holiday periods for a more relaxed experience.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="visit all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How far is the parking from the entrance?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Our main parking lot is about a 5-minute walk from the park entrance. We also offer premium parking options just 2 minutes away, and convenient valet parking service. ADA accessible parking is available near all entrances.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="visit all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I bring my own food and drinks?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Outside food is not permitted inside the park. However, we have numerous dining options ranging from quick snacks to full-service restaurants with affordable prices. Bottled water is available for purchase throughout the park.</p>
+                </div>
+            </div>
+
+            <!-- Tickets & Prices -->
+            <div class="faq-item" data-category="tickets all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How much do tickets cost?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>One Day Pass:</strong> $79.99 | <strong>Two Day Pass:</strong> $129.99 | <strong>Annual Pass:</strong> $199.99<br><br>Children under 3 are free! Discounts available for groups of 15 or more.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="tickets all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is there a discount for advance purchase?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! When you purchase tickets online at least 7 days in advance, you save $10 per ticket. Annual pass members receive exclusive discounts on dining, merchandise, and special events.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="tickets all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I get a refund if the park closes early?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>If the park closes due to weather or unforeseen circumstances before 4:00 PM, you'll receive a full refund or rain check for another visit. Closures after 4:00 PM result in a partial refund.</p>
+                </div>
+            </div>
+
+            <!-- Safety & Rules -->
+            <div class="faq-item" data-category="safety all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What are the height and age restrictions for rides?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Each attraction has specific height and/or age requirements for safety. Most family rides are suitable for ages 2+. Thrill rides typically require a minimum height of 48-54 inches. Check specific attraction pages or ask staff for details.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="safety all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is the park safe for solo visitors?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! Our park is safe and welcoming for solo visitors of all ages. Security staff are present throughout the park, and guest services can help with information, lost items, and emergency contacts.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="safety all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What items are prohibited in the park?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Outside food, glass containers, weapons, fireworks, and illegal substances are prohibited. Selfie sticks are not allowed on attractions. Backpacks must be no larger than 22"x14"x9". Luggage storage is available at the entrance.</p>
+                </div>
+            </div>
+
+            <!-- Dining -->
+            <div class="faq-item" data-category="dining all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Are there vegetarian and allergy-friendly options?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! We offer vegetarian, vegan, gluten-free, and nut-free options at all dining locations. Allergy information is clearly marked on all menus. Talk to any dining staff member about specific dietary requirements.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="dining all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What payment methods are accepted?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We accept all major credit cards, debit cards, mobile payments (Apple Pay, Google Pay), and cash at most locations. We recommend using cards for convenience and to track spending.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="dining all" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s both;">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I make dining reservations?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! Reservations are available for our signature restaurants. Book online or call our dining line at 1-800-EMPIRE-1 at least 48 hours in advance to secure your table.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 40px; border-radius: 15px; margin-top: 60px; text-align: center;">
+            <h3 style="margin-bottom: 15px;">Still have questions?</h3>
+            <p style="margin-bottom: 20px;">Our guest services team is here to help! Contact us anytime.</p>
+            <a href="contact.html" class="btn btn-primary" style="background: white; color: #FF6B5B;">Contact Us →</a>
+        </div>
+    </div>
+
+    <footer style="background: #1F2937; color: white; text-align: center; padding: 40px 20px; margin-top: 60px;">
+        <p>&copy; 2026 Empire Theme Park. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            element.parentElement.classList.toggle('active');
+        }
+
+        function filterFAQ(category) {
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (category === 'all' || item.dataset.category.includes(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            document.querySelectorAll('.faq-category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

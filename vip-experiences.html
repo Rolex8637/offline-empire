@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Experiences – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .vip-package { background: linear-gradient(135deg, #f8f9fa, #ffffff); border-radius: 15px; padding: 35px; border: 2px solid #e5e7eb; position: relative; transition: all 0.3s ease; }
+        .vip-package:hover { transform: translateY(-15px); border-color: #FF6B5B; box-shadow: 0 20px 50px rgba(255,107,91,0.3); }
+        .vip-package.featured { border: 2px solid #FF6B5B; background: linear-gradient(135deg, #fff5f3, #ffffff); transform: scale(1.05); }
+        .vip-badge { position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .package-title { font-size: 24px; font-weight: 700; margin-bottom: 12px; color: #1F2937; }
+        .package-subtitle { color: #666; margin-bottom: 20px; font-size: 14px; }
+        .package-price { font-size: 36px; font-weight: 700; color: #FF6B5B; margin-bottom: 20px; }
+        .price-period { font-size: 14px; color: #666; }
+        .features-list { list-style: none; padding: 0; margin-bottom: 30px; }
+        .features-list li { padding: 12px 0; border-bottom: 1px solid #e5e7eb; display: flex; align-items: start; gap: 12px; }
+        .features-list li:last-child { border-bottom: none; }
+        .features-list i { color: #FF6B5B; font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+        .features-list span { color: #666; }
+        .vip-btn { background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; transition: all 0.3s ease; }
+        .vip-btn:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(255,107,91,0.4); }
+        .vip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px; }
+        .what-included { background: linear-gradient(135deg, #f0f9ff, #f8fafc); padding: 40px; border-radius: 15px; margin-bottom: 60px; border-left: 4px solid #06D9D9; }
+        .what-included h3 { margin-bottom: 20px; color: #1F2937; }
+        .included-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .included-item { text-align: center; }
+        .included-item i { font-size: 36px; color: #7C3AED; margin-bottom: 10px; display: block; }
+        .included-item p { color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(124,58,237,0.8), rgba(255,107,91,0.8)), url('https://images.unsplash.com/photo-1519167758993-93b58b59dd1f?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1 style="animation: float 3s ease-in-out infinite;">👑 VIP Experiences</h1>
+        <p style="animation: pulse 2s ease-in-out infinite;">Premium packages for the ultimate Empire adventure</p>
+    </div>
+
+    <div class="container" style="padding: 60px 20px;">
+        <div style="background: linear-gradient(135deg, #FCD34D, #FF6B5B); color: #1F2937; padding: 30px; border-radius: 12px; margin-bottom: 50px; text-align: center;">
+            <h3 style="margin-bottom: 10px;">✨ Experience the Best of Empire!</h3>
+            <p>Our VIP packages offer exclusive perks, shorter wait times, premium dining, and unforgettable memories.</p>
+        </div>
+
+        <div class="vip-grid">
+            <!-- Silver Pass -->
+            <div class="vip-package" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <div class="vip-badge">Popular</div>
+                <div class="package-title">Silver Fast Pass</div>
+                <div class="package-subtitle">Skip the regular lines</div>
+                <div class="package-price">$59<span class="price-period">/day</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-forward"></i><span>Skip-the-line access at 10 top attractions</span></li>
+                    <li><i class="fas fa-hourglass-half"></i><span>Reduced wait times throughout park</span></li>
+                    <li><i class="fas fa-camera"></i><span>Complimentary park photos (5)</span></li>
+                    <li><i class="fas fa-percent"></i><span>10% merchandise discount</span></li>
+                </ul>
+                <button class="vip-btn" onclick="alert('Adding Silver Fast Pass to cart...')">Add to Cart</button>
+            </div>
+
+            <!-- Gold Pass (Featured) -->
+            <div class="vip-package featured" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;">
+                <div class="vip-badge" style="background: linear-gradient(135deg, #FCD34D, #FF6B5B);">⭐ BEST VALUE</div>
+                <div class="package-title">Gold VIP Experience</div>
+                <div class="package-subtitle">The ultimate Empire day</div>
+                <div class="package-price">$129<span class="price-period">/day</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-forward"></i><span>Skip-the-line at ALL attractions</span></li>
+                    <li><i class="fas fa-utensils"></i><span>$50 dining credit</span></li>
+                    <li><i class="fas fa-camera"></i><span>Professional photo shoot + all photos</span></li>
+                    <li><i class="fas fa-gift"></i><span>Exclusive merchandise item</span></li>
+                    <li><i class="fas fa-percent"></i><span>15% discount on all dining & shop</span></li>
+                    <li><i class="fas fa-crown"></i><span>Priority reservation at premium restaurants</span></li>
+                </ul>
+                <button class="vip-btn" onclick="alert('Adding Gold VIP Experience to cart...')" style="font-size: 17px; padding: 18px 30px;">Reserve Now</button>
+            </div>
+
+            <!-- Platinum Pass -->
+            <div class="vip-package" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <div class="vip-badge">Exclusive</div>
+                <div class="package-title">Platinum Elite</div>
+                <div class="package-subtitle">VIP concierge service</div>
+                <div class="package-price">$199<span class="price-period">/day</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-forward"></i><span>Unlimited skip-the-line access</span></li>
+                    <li><i class="fas fa-utensils"></i><span>$100 dining credit</span></li>
+                    <li><i class="fas fa-users"></i><span>Personal VIP concierge (4 hours)</span></li>
+                    <li><i class="fas fa-camera"></i><span>Professional photoshoot + drone footage</span></li>
+                    <li><i class="fas fa-star"></i><span>Private character meet & greet</span></li>
+                    <li><i class="fas fa-crown"></i><span>Premium reserved seating at all shows</span></li>
+                    <li><i class="fas fa-gift"></i><span>Platinum merchandise package</span></li>
+                </ul>
+                <button class="vip-btn" onclick="alert('Adding Platinum Elite to cart...')">Book Now</button>
+            </div>
+
+            <!-- Group VIP -->
+            <div class="vip-package" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s both;">
+                <div class="vip-badge">Groups</div>
+                <div class="package-title">Group VIP Bundle</div>
+                <div class="package-subtitle">Perfect for groups 10+</div>
+                <div class="package-price">$99<span class="price-period">/person</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-forward"></i><span>Group skip-the-line access</span></li>
+                    <li><i class="fas fa-utensils"></i><span>Group dining reservation</span></li>
+                    <li><i class="fas fa-map"></i><span>Dedicated meeting points</span></li>
+                    <li><i class="fas fa-gift"></i><span>Group photo package</span></li>
+                    <li><i class="fas fa-percent"></i><span>20% group dining discount</span></li>
+                </ul>
+                <button class="vip-btn" onclick="alert('Contacting group sales...')">Request Quote</button>
+            </div>
+
+            <!-- Birthday Package -->
+            <div class="vip-package" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;">
+                <div class="vip-badge">Celebration</div>
+                <div class="package-title">Birthday Bash VIP</div>
+                <div class="package-subtitle">Celebrate in style</div>
+                <div class="package-price">$249<span class="price-period">flat rate</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-forward"></i><span>Skip-the-line for birthday person + guest</span></li>
+                    <li><i class="fas fa-cake"></i><span>Birthday dessert at premium restaurant</span></li>
+                    <li><i class="fas fa-camera"></i><span>Birthday photo package</span></li>
+                    <li><i class="fas fa-gift"></i><span>Special birthday merchandise</span></li>
+                    <li><i class="fas fa-music"></i><span>Surprise at attractions (birthday song)</span></li>
+                </ul>
+                <button class="vip-btn" onclick="alert('Booking birthday celebration...')">Book Now</button>
+            </div>
+
+            <!-- Season Pass Plus -->
+            <div class="vip-package" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both;">
+                <div class="vip-badge">All Year</div>
+                <div class="package-title">Season Pass Plus</div>
+                <div class="package-subtitle">Year-round benefits</div>
+                <div class="package-price">$399<span class="price-period">/year</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-calendar"></i><span>Unlimited visits all year</span></li>
+                    <li><i class="fas fa-forward"></i><span>Unlimited skip-the-line access</span></li>
+                    <li><i class="fas fa-percent"></i><span>25% all dining & merchandise</span></li>
+                    <li><i class="fas fa-gift"></i><span>Monthly exclusive merchandise</span></li>
+                    <li><i class="fas fa-star"></i><span>Early event registration</span></li>
+                </ul>
+                <button class="vip-btn" onclick="alert('Upgrading to Season Pass Plus...')">Upgrade</button>
+            </div>
+        </div>
+
+        <div class="what-included">
+            <h3>What's Included in VIP Packages?</h3>
+            <div class="included-grid">
+                <div class="included-item">
+                    <i class="fas fa-forward"></i>
+                    <p><strong>Skip-the-Line</strong><br>Avoid long waits at attractions</p>
+                </div>
+                <div class="included-item">
+                    <i class="fas fa-crown"></i>
+                    <p><strong>Priority Service</strong><br>VIP lanes & dining priority</p>
+                </div>
+                <div class="included-item">
+                    <i class="fas fa-camera"></i>
+                    <p><strong>Photo Services</strong><br>Professional photos & memories</p>
+                </div>
+                <div class="included-item">
+                    <i class="fas fa-gift"></i>
+                    <p><strong>Exclusive Merch</strong><br>VIP-only merchandise items</p>
+                </div>
+                <div class="included-item">
+                    <i class="fas fa-utensils"></i>
+                    <p><strong>Dining Credits</strong><br>Food & beverage vouchers</p>
+                </div>
+                <div class="included-item">
+                    <i class="fas fa-percent"></i>
+                    <p><strong>Special Discounts</strong><br>Save on food & merchandise</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 40px; border-radius: 15px; text-align: center;">
+            <h3 style="margin-bottom: 15px;">❓ Questions About VIP Packages?</h3>
+            <p style="margin-bottom: 20px;">Our VIP team is ready to help customize your perfect Empire experience!</p>
+            <a href="contact.html" class="btn btn-primary" style="background: white; color: #FF6B5B;">Contact VIP Services →</a>
+        </div>
+    </div>
+
+    <footer style="background: #1F2937; color: white; text-align: center; padding: 40px 20px; margin-top: 60px;">
+        <p>&copy; 2026 Empire Theme Park. All rights reserved.</p>
+    </footer>
+</body>
+</html>

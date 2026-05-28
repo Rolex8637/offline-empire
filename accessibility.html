@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Guide – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .access-card { background: white; border-radius: 12px; padding: 25px; border-left: 4px solid #FF6B5B; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .access-card h3 { margin-top: 0; margin-bottom: 15px; color: #1F2937; display: flex; align-items: center; gap: 10px; }
+        .access-card i { color: #FF6B5B; font-size: 20px; }
+        .access-card p { color: #666; margin: 10px 0; }
+        .access-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        .access-section { background: linear-gradient(135deg, #f8f9fa, #ffffff); padding: 40px; border-radius: 12px; margin-bottom: 40px; border: 2px solid #e5e7eb; }
+        .access-section h2 { margin-top: 0; margin-bottom: 25px; color: #1F2937; }
+        .highlight-box { background: linear-gradient(135deg, #FCD34D, #FF6B5B); color: white; padding: 30px; border-radius: 12px; margin-bottom: 40px; }
+        .contact-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+        .contact-block { background: white; padding: 20px; border-radius: 8px; text-align: center; }
+        .contact-block i { font-size: 32px; color: #FF6B5B; margin-bottom: 10px; display: block; }
+        .contact-block p { margin: 0; color: #666; }
+        .contact-block strong { color: #1F2937; display: block; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(6,217,217,0.8), rgba(124,58,237,0.8)), url('https://images.unsplash.com/photo-1504680869696-d977e3612696?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1 style="animation: float 3s ease-in-out infinite;">♿ Accessibility Guide</h1>
+        <p style="animation: pulse 2s ease-in-out infinite;">Empire is committed to welcoming all guests</p>
+    </div>
+
+    <div class="container" style="padding: 60px 20px;">
+        <div class="highlight-box">
+            <h2 style="margin-top: 0; margin-bottom: 15px;">🤝 We Welcome Everyone</h2>
+            <p>At Empire Theme Park, we're dedicated to providing an inclusive and accessible experience for all guests. If you have any accessibility questions or needs, our team is here to help!</p>
+        </div>
+
+        <div class="access-section">
+            <h2><i class="fas fa-wheelchair" style="color: #FF6B5B; margin-right: 10px;"></i>Mobility Accommodations</h2>
+            <div class="access-grid">
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                    <h3><i class="fas fa-chair"></i>Wheelchair Accessibility</h3>
+                    <p>All major attractions and pathways are wheelchair accessible. Wide, smooth paths throughout the park with accessible restrooms in every zone.</p>
+                    <p><strong>Wheelchair Rentals:</strong> Available at Guest Services ($15/day, $10 with annual pass)</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                    <h3><i class="fas fa-crutches"></i>Walking Assistance</h3>
+                    <p>Mobility devices, walkers, and canes are welcome. Rest areas and benches available throughout the park. Priority seating at all shows and attractions.</p>
+                    <p><strong>ECV Rentals:</strong> Available for guests with limited mobility ($20/day)</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                    <h3><i class="fas fa-restroom"></i>Accessible Facilities</h3>
+                    <p>ADA-compliant restrooms in all zones. Family/companion restrooms available for guests needing assistance. Changing areas with accessible benches.</p>
+                    <p><strong>Accessible Parking:</strong> Located near all park entrances with electric charging stations</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                    <h3><i class="fas fa-elevator"></i>Level Access</h3>
+                    <p>Elevators available at all multi-level attractions. Ramps instead of stairs throughout the park. Accessible loading areas for all rides.</p>
+                    <p><strong>DAS Pass:</strong> Disability Access Services for reduced wait times</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="access-section">
+            <h2><i class="fas fa-ear" style="color: #FF6B5B; margin-right: 10px;"></i>Hearing Accommodations</h2>
+            <div class="access-grid">
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                    <h3><i class="fas fa-closed-captioning"></i>Captioning & Subtitles</h3>
+                    <p>Closed captions available on all attraction videos and shows. Request captioning assistance from Guest Services for live performances.</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;">
+                    <h3><i class="fas fa-headphones"></i>Assistive Listening</h3>
+                    <p>Hearing loops and FM systems available at theaters and large venues. Personal assistive listening devices available for rent ($10/day).</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;">
+                    <h3><i class="fas fa-hands"></i>Sign Language Interpreters</h3>
+                    <p>Sign language interpreters available for performances. Request at least 7 days in advance by calling our Guest Services.</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s both;">
+                    <h3><i class="fas fa-bell"></i>Visual Alerts</h3>
+                    <p>Visual notification systems for all attractions and announcements. Vibrating pagers available to alert guests of ride loading times.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="access-section">
+            <h2><i class="fas fa-eye" style="color: #FF6B5B; margin-right: 10px;"></i>Vision Accommodations</h2>
+            <div class="access-grid">
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both;">
+                    <h3><i class="fas fa-dog"></i>Service Animals</h3>
+                    <p>Certified service animals welcome throughout the park. Special shaded rest areas available. Air-conditioned animal relief area near entrance.</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both;">
+                    <h3><i class="fas fa-audio-description"></i>Audio Description</h3>
+                    <p>Audio description devices available for live shows ($10/day rental). Pre-show briefings available describing attraction visuals and scenes.</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1s both;">
+                    <h3><i class="fas fa-map"></i>Park Navigation</h3>
+                    <p>Tactile park maps available at Guest Services. Staff assistance available for navigation. Consistent pathway design with detectable edges.</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s both;">
+                    <h3><i class="fas fa-font"></i>Large Print Materials</h3>
+                    <p>Large print maps, menus, and information available on request. High-contrast signage throughout the park for better visibility.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="access-section">
+            <h2><i class="fas fa-brain" style="color: #FF6B5B; margin-right: 10px;"></i>Cognitive & Sensory Accommodations</h2>
+            <p style="margin-bottom: 20px; color: #666;">We understand that cognitive and sensory needs vary for each guest. Our team is trained to provide individualized support.</p>
+            <div class="access-grid">
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s both;">
+                    <h3><i class="fas fa-lightbulb"></i>Quiet Spaces</h3>
+                    <p>Sensory-friendly quiet rooms available in multiple locations for guests needing a break from stimulation.</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s both;">
+                    <h3><i class="fas fa-schedule"></i>Sensory-Friendly Events</h3>
+                    <p>Special sensory-friendly shows with reduced volume, adjusted lighting, and calm atmosphere. Monthly on weekday mornings.</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s both;">
+                    <h3><i class="fas fa-info-circle"></i>Pre-Show Briefings</h3>
+                    <p>Detailed descriptions of attractions available before boarding. Guests can experience attraction features in a calm preview area.</p>
+                </div>
+
+                <div class="access-card" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s both;">
+                    <h3><i class="fas fa-person-hiking"></i>Visual Schedules</h3>
+                    <p>Visual guides and schedules available to help guests understand what to expect. Staff trained in patient, clear communication.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="access-section" style="background: linear-gradient(135deg, #f0f9ff, #f8fafc); border: 2px solid #06D9D9;">
+            <h2 style="color: #06D9D9;"><i class="fas fa-phone" style="color: #06D9D9; margin-right: 10px;"></i>Accessibility Support Contact</h2>
+            <p style="color: #666; margin-bottom: 30px;">Have questions or need specific accessibility accommodations? Our dedicated team is ready to help ensure you have the best Empire experience possible!</p>
+            
+            <div class="contact-info">
+                <div class="contact-block" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                    <i class="fas fa-phone"></i>
+                    <p>Guest Services</p>
+                    <strong>1-800-EMPIRE-1</strong>
+                </div>
+
+                <div class="contact-block" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                    <i class="fas fa-envelope"></i>
+                    <p>Email</p>
+                    <strong>access@empirepark.com</strong>
+                </div>
+
+                <div class="contact-block" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                    <i class="fas fa-clock"></i>
+                    <p>Available</p>
+                    <strong>9 AM - 10 PM Daily</strong>
+                </div>
+
+                <div class="contact-block" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                    <i class="fas fa-location-dot"></i>
+                    <p>Guest Services Office</p>
+                    <strong>Main Entrance Area</strong>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 40px; border-radius: 15px; text-align: center; margin-top: 60px;">
+            <h3 style="margin-bottom: 15px;">✨ Your Experience Matters to Us</h3>
+            <p style="margin-bottom: 20px;">We're constantly improving our accessibility. If you have suggestions or feedback about accommodations, please let us know!</p>
+            <a href="contact.html" class="btn btn-primary" style="background: white; color: #FF6B5B;">Share Feedback →</a>
+        </div>
+    </div>
+
+    <footer style="background: #1F2937; color: white; text-align: center; padding: 40px 20px; margin-top: 60px;">
+        <p>&copy; 2026 Empire Theme Park. All rights reserved.</p>
+    </footer>
+</body>
+</html>

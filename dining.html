@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dining Guide – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .restaurant-card { background: white; border-radius: 12px; overflow: hidden; border: 2px solid #e5e7eb; transition: all 0.3s ease; }
+        .restaurant-card:hover { transform: translateY(-8px); border-color: #FF6B5B; box-shadow: 0 15px 40px rgba(255,107,91,0.2); }
+        .restaurant-header { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .restaurant-badge { position: absolute; top: 15px; right: 15px; background: rgba(255,107,91,0.9); color: white; padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .restaurant-info { padding: 25px; }
+        .restaurant-name { font-size: 20px; font-weight: 600; margin-bottom: 8px; color: #1F2937; }
+        .restaurant-type { display: inline-block; background: #f0f9ff; color: #7C3AED; padding: 4px 12px; border-radius: 15px; font-size: 12px; margin-bottom: 12px; }
+        .restaurant-desc { color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 15px; }
+        .restaurant-features { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; font-size: 13px; }
+        .feature { display: flex; align-items: center; gap: 5px; color: #666; }
+        .feature i { color: #FF6B5B; }
+        .price-range { font-weight: 600; color: #7C3AED; margin-bottom: 15px; }
+        .restaurant-btn { background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+        .restaurant-btn:hover { transform: scale(1.05); }
+        .cuisine-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; justify-content: center; }
+        .cuisine-btn { padding: 10px 20px; border-radius: 20px; border: 2px solid #e5e7eb; background: white; cursor: pointer; transition: all 0.3s ease; font-weight: 500; }
+        .cuisine-btn:hover { border-color: #FF6B5B; }
+        .cuisine-btn.active { background: #FF6B5B; color: white; border-color: #FF6B5B; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(252,211,77,0.8), rgba(255,107,91,0.8)), url('https://images.unsplash.com/photo-1552921237-dba2c531007f?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1 style="animation: float 3s ease-in-out infinite;">🍔 Dining Guide</h1>
+        <p style="animation: pulse 2s ease-in-out infinite;">Discover amazing food & dining experiences throughout the park</p>
+    </div>
+
+    <div class="container" style="padding: 60px 20px;">
+        <div style="background: linear-gradient(135deg, #f0f9ff, #f8fafc); padding: 30px; border-radius: 12px; margin-bottom: 40px; border-left: 4px solid #FF6B5B;">
+            <h3 style="margin-bottom: 15px;">💡 Pro Tips for Dining</h3>
+            <ul style="list-style: none; padding: 0; line-height: 2; color: #666;">
+                <li>✓ Eat lunch 11-12 AM or 1-2 PM to avoid crowds</li>
+                <li>✓ Make reservations at signature restaurants ahead of time</li>
+                <li>✓ Annual pass members get 15% discount at all restaurants</li>
+                <li>✓ Free water refills at all dining locations</li>
+                <li>✓ Mobile ordering available at most quick-service venues</li>
+            </ul>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 30px;">Filter by Cuisine Type</h2>
+        <div class="cuisine-filter">
+            <button class="cuisine-btn active" onclick="filterCuisine('all')">All Restaurants</button>
+            <button class="cuisine-btn" onclick="filterCuisine('american')">American</button>
+            <button class="cuisine-btn" onclick="filterCuisine('italian')">Italian</button>
+            <button class="cuisine-btn" onclick="filterCuisine('asian')">Asian</button>
+            <button class="cuisine-btn" onclick="filterCuisine('mexican')">Mexican</button>
+            <button class="cuisine-btn" onclick="filterCuisine('quick')">Quick Bites</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px;">
+            <!-- Premium Restaurant -->
+            <div class="restaurant-card" data-cuisine="american" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <div class="restaurant-header" style="background-image: url('https://images.unsplash.com/photo-1504674900967-48aad6d1b798?w=400&h=200&fit=crop');"></div>
+                <div class="restaurant-badge">⭐ Premium</div>
+                <div class="restaurant-info">
+                    <div class="restaurant-name">The Crown Steakhouse</div>
+                    <div class="restaurant-type">Fine Dining</div>
+                    <p class="restaurant-desc">Upscale dining with premium steaks, fresh seafood, and an extensive wine selection. Perfect for special occasions.</p>
+                    <div class="restaurant-features">
+                        <div class="feature"><i class="fas fa-utensils"></i> Fine Dining</div>
+                        <div class="feature"><i class="fas fa-users"></i> Reservation Required</div>
+                        <div class="feature"><i class="fas fa-star"></i> 4.8 Rating</div>
+                    </div>
+                    <div class="price-range">💰 $$$$ (Average $45/person)</div>
+                    <button class="restaurant-btn" onclick="alert('Opening Crown Steakhouse menu...')">View Menu & Book</button>
+                </div>
+            </div>
+
+            <!-- Italian -->
+            <div class="restaurant-card" data-cuisine="italian" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;">
+                <div class="restaurant-header" style="background-image: url('https://images.unsplash.com/photo-1555521309-8c8f52dd485f?w=400&h=200&fit=crop');"></div>
+                <div class="restaurant-badge">🍝 Italian</div>
+                <div class="restaurant-info">
+                    <div class="restaurant-name">Pasta Paradise</div>
+                    <div class="restaurant-type">Casual Italian</div>
+                    <p class="restaurant-desc">Authentic Italian pasta, risotto, and wood-fired pizzas made fresh daily. Family-friendly atmosphere.</p>
+                    <div class="restaurant-features">
+                        <div class="feature"><i class="fas fa-family"></i> Family Friendly</div>
+                        <div class="feature"><i class="fas fa-wheelchair"></i> Accessible</div>
+                        <div class="feature"><i class="fas fa-star"></i> 4.7 Rating</div>
+                    </div>
+                    <div class="price-range">💰 $$ (Average $18/person)</div>
+                    <button class="restaurant-btn" onclick="alert('Opening Pasta Paradise menu...')">View Menu</button>
+                </div>
+            </div>
+
+            <!-- Asian Fusion -->
+            <div class="restaurant-card" data-cuisine="asian" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                <div class="restaurant-header" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=200&fit=crop');"></div>
+                <div class="restaurant-badge">🍜 Asian Fusion</div>
+                <div class="restaurant-info">
+                    <div class="restaurant-name">Dragon's Table</div>
+                    <div class="restaurant-type">Asian Fusion</div>
+                    <p class="restaurant-desc">Asian-inspired dishes from multiple cuisines. Ramen, sushi, pad thai, and more. Quick service available.</p>
+                    <div class="restaurant-features">
+                        <div class="feature"><i class="fas fa-leaf"></i> Vegetarian Options</div>
+                        <div class="feature"><i class="fas fa-mobile"></i> Mobile Ordering</div>
+                        <div class="feature"><i class="fas fa-star"></i> 4.6 Rating</div>
+                    </div>
+                    <div class="price-range">💰 $$ (Average $16/person)</div>
+                    <button class="restaurant-btn" onclick="alert('Opening Dragon\'s Table menu...')">View Menu</button>
+                </div>
+            </div>
+
+            <!-- Mexican -->
+            <div class="restaurant-card" data-cuisine="mexican" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;">
+                <div class="restaurant-header" style="background-image: url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=200&fit=crop');"></div>
+                <div class="restaurant-badge">🌮 Mexican</div>
+                <div class="restaurant-info">
+                    <div class="restaurant-name">Fiesta Grill</div>
+                    <div class="restaurant-type">Mexican Casual</div>
+                    <p class="restaurant-desc">Tacos, burritos, quesadillas, and ceviche. Fresh ingredients and authentic recipes. Outdoor seating available.</p>
+                    <div class="restaurant-features">
+                        <div class="feature"><i class="fas fa-sun"></i> Outdoor Seating</div>
+                        <div class="feature"><i class="fas fa-cocktail"></i> Margaritas</div>
+                        <div class="feature"><i class="fas fa-star"></i> 4.5 Rating</div>
+                    </div>
+                    <div class="price-range">💰 $$ (Average $15/person)</div>
+                    <button class="restaurant-btn" onclick="alert('Opening Fiesta Grill menu...')">View Menu</button>
+                </div>
+            </div>
+
+            <!-- American Casual -->
+            <div class="restaurant-card" data-cuisine="american quick" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                <div class="restaurant-header" style="background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=200&fit=crop');"></div>
+                <div class="restaurant-badge">🍔 Classic</div>
+                <div class="restaurant-info">
+                    <div class="restaurant-name">Empire Burger Co.</div>
+                    <div class="restaurant-type">Quick Service</div>
+                    <p class="restaurant-desc">Gourmet burgers, fries, milkshakes, and hot dogs. Quick counter service perfect for families.</p>
+                    <div class="restaurant-features">
+                        <div class="feature"><i class="fas fa-bolt"></i> Quick Service</div>
+                        <div class="feature"><i class="fas fa-kids"></i> Kids Menu</div>
+                        <div class="feature"><i class="fas fa-star"></i> 4.4 Rating</div>
+                    </div>
+                    <div class="price-range">💰 $ (Average $12/person)</div>
+                    <button class="restaurant-btn" onclick="alert('Opening Empire Burger menu...')">View Menu</button>
+                </div>
+            </div>
+
+            <!-- Snacks & Treats -->
+            <div class="restaurant-card" data-cuisine="quick" style="animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;">
+                <div class="restaurant-header" style="background-image: url('https://images.unsplash.com/photo-1563805042-7684c019e157?w=400&h=200&fit=crop');"></div>
+                <div class="restaurant-badge">🍦 Sweet Treats</div>
+                <div class="restaurant-info">
+                    <div class="restaurant-name">Sugar Rush Café</div>
+                    <div class="restaurant-type">Café & Desserts</div>
+                    <p class="restaurant-desc">Ice cream, candy, churros, popcorn, slushies, and sweet treats. Perfect for a quick pick-me-up!</p>
+                    <div class="restaurant-features">
+                        <div class="feature"><i class="fas fa-ice-cream"></i> Ice Cream</div>
+                        <div class="feature"><i class="fas fa-bolt"></i> No Wait</div>
+                        <div class="feature"><i class="fas fa-star"></i> 4.8 Rating</div>
+                    </div>
+                    <div class="price-range">💰 $ (Average $8/person)</div>
+                    <button class="restaurant-btn" onclick="alert('Opening Sugar Rush menu...')">View Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 40px; border-radius: 15px; text-align: center;">
+            <h3 style="margin-bottom: 15px;">🥘 Special Dietary Accommodations</h3>
+            <p style="margin-bottom: 20px;">We proudly offer vegetarian, vegan, gluten-free, kosher, halal, and allergy-friendly options at all restaurants. Speak with any staff member about your dietary needs!</p>
+            <a href="contact.html" class="btn btn-primary" style="background: white; color: #FF6B5B;">Request Special Meal →</a>
+        </div>
+    </div>
+
+    <footer style="background: #1F2937; color: white; text-align: center; padding: 40px 20px; margin-top: 60px;">
+        <p>&copy; 2026 Empire Theme Park. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function filterCuisine(cuisine) {
+            document.querySelectorAll('.restaurant-card').forEach(card => {
+                if (cuisine === 'all' || card.dataset.cuisine.includes(cuisine)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.querySelectorAll('.cuisine-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Attraction – Empire Theme Park</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .quiz-container { max-width: 600px; margin: 40px auto; padding: 30px; background: linear-gradient(135deg, #f0f9ff, #fff5f7); border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .quiz-question { margin-bottom: 30px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+        .quiz-option { padding: 15px; background: white; border: 2px solid #e5e7eb; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-size: 15px; }
+        .quiz-option:hover { border-color: #FF6B5B; background: #fff5f3; transform: translateX(5px); }
+        .quiz-option.selected { background: #FF6B5B; color: white; border-color: #FF6B5B; }
+        .result-card { background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 40px; border-radius: 15px; text-align: center; display: none; }
+        .result-card h2 { font-size: 32px; margin-bottom: 15px; }
+        .result-card p { font-size: 16px; margin-bottom: 20px; line-height: 1.6; }
+        .thrill-meter { display: flex; gap: 5px; justify-content: center; margin: 20px 0; }
+        .flame { font-size: 24px; color: #FCD34D; animation: float 2s ease-in-out infinite; }
+        .flame:nth-child(2) { animation-delay: 0.2s; }
+        .flame:nth-child(3) { animation-delay: 0.4s; }
+        .flame:nth-child(4) { animation-delay: 0.6s; }
+        .flame:nth-child(5) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎡 EMPIRE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="adventures.html">Attractions</a>
+            <a href="events.html">Events</a>
+            <a href="world.html">Plan Your Visit</a>
+            <a href="shop.html">Tickets & Shop</a>
+            <a href="join.html">Membership</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-hero" style="background-image: linear-gradient(135deg, rgba(124,58,237,0.8), rgba(255,107,91,0.8)), url('https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+        <h1 style="animation: float 3s ease-in-out infinite;">🎢 Find Your Attraction</h1>
+        <p style="animation: pulse 2s ease-in-out infinite;">Discover which Empire attraction matches YOUR personality!</p>
+    </div>
+
+    <div class="container" style="padding: 40px 20px;">
+        <div id="quiz" style="display: block;">
+            <div class="quiz-container">
+                <div id="question-container"></div>
+                <div style="display: flex; gap: 10px; margin-top: 30px;">
+                    <button class="btn btn-outline" onclick="previousQuestion()" style="flex: 1;">← Back</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()" style="flex: 1;">Next →</button>
+                </div>
+                <div style="text-align: center; margin-top: 20px; color: #666; font-size: 14px;">
+                    Question <span id="current-q">1</span> of <span id="total-q">5</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="result" class="result-card">
+            <h2 id="result-title"></h2>
+            <p id="result-description"></p>
+            <div id="thrill-display"></div>
+            <a href="adventures.html" class="btn btn-primary" style="background: white; color: #FF6B5B; margin-top: 20px;">Explore This Attraction →</a>
+            <button class="btn btn-outline" onclick="restartQuiz()" style="margin-top: 10px; color: white; border-color: white;">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What's your ideal adventure?",
+                options: [
+                    { text: "🏃 Fast & Intense - I want adrenaline!", score: { coaster: 5, water: 4, family: 0, escape: 2 } },
+                    { text: "💦 Cool & Refreshing - Water thrills!", score: { coaster: 2, water: 5, family: 2, escape: 1 } },
+                    { text: "👨‍👩‍👧‍👦 Fun & Safe - Family time!", score: { coaster: 1, water: 2, family: 5, escape: 2 } },
+                    { text: "🧩 Mind-Bending - Puzzles & mystery!", score: { coaster: 1, water: 0, family: 1, escape: 5 } }
+                ]
+            },
+            {
+                question: "What's your comfort level with heights?",
+                options: [
+                    { text: "🌟 Love it - Bring on the thrills!", score: { coaster: 5, water: 3, family: 2, escape: 0 } },
+                    { text: "😊 It's okay - Moderate heights are fine", score: { coaster: 3, water: 4, family: 3, escape: 2 } },
+                    { text: "😰 Not for me - Keep me grounded!", score: { coaster: 0, water: 3, family: 4, escape: 4 } }
+                ]
+            },
+            {
+                question: "Who are you visiting with?",
+                options: [
+                    { text: "👯 Friends - Let's party!", score: { coaster: 5, water: 4, family: 1, escape: 3 } },
+                    { text: "👨‍👩‍👧‍👦 Family with kids", score: { coaster: 1, water: 3, family: 5, escape: 2 } },
+                    { text: "💑 Partner/Couple", score: { coaster: 3, water: 3, family: 2, escape: 3 } },
+                    { text: "🎒 Solo adventure", score: { coaster: 4, water: 3, family: 2, escape: 4 } }
+                ]
+            },
+            {
+                question: "How long can you stay?",
+                options: [
+                    { text: "⏱️ Quick visit (1-2 hours)", score: { coaster: 5, water: 2, family: 3, escape: 1 } },
+                    { text: "🎫 Half day (4-5 hours)", score: { coaster: 3, water: 4, family: 4, escape: 3 } },
+                    { text: "🌅 Full day adventure", score: { coaster: 4, water: 4, family: 4, escape: 5 } }
+                ]
+            },
+            {
+                question: "What makes you happiest?",
+                options: [
+                    { text: "😍 Screaming with excitement", score: { coaster: 5, water: 3, family: 0, escape: 0 } },
+                    { text: "😄 Laughing with friends/family", score: { coaster: 2, water: 3, family: 5, escape: 2 } },
+                    { text: "🤓 Solving challenges", score: { coaster: 0, water: 0, family: 1, escape: 5 } },
+                    { text: "😎 Feeling cool & adventurous", score: { coaster: 4, water: 4, family: 2, escape: 3 } }
+                ]
+            }
+        ];
+
+        const attractions = {
+            coaster: {
+                name: "🎢 Dragon's Flight Roller Coaster",
+                description: "The ultimate high-speed roller coaster experience! Loop, twist, and turn at incredible speeds. Perfect for thrill-seekers!",
+                thrill: 5
+            },
+            water: {
+                name: "💦 Splash Zone Rapids",
+                description: "Get soaked on our thrilling water attractions! Ride the waves and cool off with epic splash adventures.",
+                thrill: 4
+            },
+            family: {
+                name: "👨‍👩‍👧‍👦 Family Fun Land Carousel",
+                description: "Perfect for all ages! Gentle, fun, and full of laughter. Create amazing family memories in our enchanting fun land.",
+                thrill: 2
+            },
+            escape: {
+                name: "🔐 Mystery Manor Escape Room",
+                description: "Solve mind-bending puzzles and unlock secrets! An immersive adventure for puzzle-lovers and mystery fans.",
+                thrill: 3
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { coaster: 0, water: 0, family: 0, escape: 0 };
+        let selectedAnswers = new Array(questions.length).fill(null);
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const container = document.getElementById('question-container');
+            
+            container.innerHTML = `
+                <div class="quiz-question">
+                    <h3 style="margin-bottom: 20px; color: #1F2937;">${q.question}</h3>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, idx) => `
+                            <div class="quiz-option ${selectedAnswers[currentQuestion] === idx ? 'selected' : ''}" onclick="selectAnswer(${idx})">
+                                ${opt.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('total-q').textContent = questions.length;
+        }
+
+        function selectAnswer(idx) {
+            selectedAnswers[currentQuestion] = idx;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (selectedAnswers[currentQuestion] === null) {
+                alert('Please select an answer!');
+                return;
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                calculateResult();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function calculateResult() {
+            scores = { coaster: 0, water: 0, family: 0, escape: 0 };
+            
+            selectedAnswers.forEach((answerIdx, qIdx) => {
+                if (answerIdx !== null) {
+                    const score = questions[qIdx].options[answerIdx].score;
+                    Object.keys(score).forEach(key => {
+                        scores[key] += score[key];
+                    });
+                }
+            });
+            
+            let bestAtraction = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            const attraction = attractions[bestAtraction];
+            
+            document.getElementById('result-title').textContent = attraction.name;
+            document.getElementById('result-description').textContent = attraction.description;
+            
+            let thrillHTML = '<div class="thrill-meter">';
+            for (let i = 0; i < attraction.thrill; i++) {
+                thrillHTML += '<div class="flame">🔥</div>';
+            }
+            thrillHTML += '</div>';
+            document.getElementById('thrill-display').innerHTML = thrillHTML;
+            
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            scores = { coaster: 0, water: 0, family: 0, escape: 0 };
+            selectedAnswers = new Array(questions.length).fill(null);
+            document.getElementById('quiz').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            renderQuestion();
+        }
+
+        renderQuestion();
+    </script>
+
+    <div class="divider wave-down"></div>
+
+    <section class="container" style="padding: 60px 20px; text-align: center;">
+        <h2>Quick Stats About Our Visitors</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 40px;">
+            <div style="background: linear-gradient(135deg, #7C3AED, #FF6B5B); color: white; padding: 30px; border-radius: 12px; animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <h3 style="font-size: 36px; margin-bottom: 10px;">500K+</h3>
+                <p>Happy Visitors Annually</p>
+            </div>
+            <div style="background: linear-gradient(135deg, #06D9D9, #FCD34D); color: white; padding: 30px; border-radius: 12px; animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;">
+                <h3 style="font-size: 36px; margin-bottom: 10px;">98%</h3>
+                <p>Return Visitor Rate</p>
+            </div>
+            <div style="background: linear-gradient(135deg, #FF6B5B, #FCD34D); color: white; padding: 30px; border-radius: 12px; animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;">
+                <h3 style="font-size: 36px; margin-bottom: 10px;">4.9/5 ⭐</h3>
+                <p>Average Visitor Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #1F2937; color: white; text-align: center; padding: 40px 20px; margin-top: 60px;">
+        <p>&copy; 2026 Empire Theme Park. All rights reserved. | <a href="contact.html" style="color: #FCD34D;">Contact Us</a></p>
+    </footer>
+</body>
+</html>
